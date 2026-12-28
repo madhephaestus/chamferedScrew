@@ -24,7 +24,7 @@ import com.google.gson.reflect.TypeToken;
 import eu.mihosoft.vrl.v3d.parametrics.*;
 CSG getNut(){
 	String type= "chamferedScrew"
-	LengthParameter facets		= new LengthParameter("Bolt Hole Facet Count",10,[40,10])
+	LengthParameter facets		= new LengthParameter("Bolt Hole Facet Count",64,[64,10])
 	LengthParameter boltLength		= new LengthParameter("Bolt Length",10,[180,10])
 	LengthParameter offset		= new LengthParameter("printerOffset",0.0,[2,0])
 	if(args==null)
