@@ -1,6 +1,8 @@
 import eu.mihosoft.vrl.v3d.CSG
 import eu.mihosoft.vrl.v3d.Cylinder
 import eu.mihosoft.vrl.v3d.parametrics.*;
+
+import com.neuronrobotics.bowlerstudio.assets.ConfigurationDatabase
 import com.neuronrobotics.bowlerstudio.vitamins.Vitamins;
 
 import com.neuronrobotics.bowlerstudio.vitamins.Vitamins;
@@ -24,7 +26,9 @@ import com.google.gson.reflect.TypeToken;
 import eu.mihosoft.vrl.v3d.parametrics.*;
 CSG getNut(){
 	String type= "chamferedScrew"
-	LengthParameter facets		= new LengthParameter("Bolt Hole Facet Count",10,[40,10])
+	int numberOfSidesInt = Integer.parseInt(ConfigurationDatabase.get("CaDoodle", "DefaultNumberOfSides", "64").toString());
+	
+	LengthParameter facets		= new LengthParameter("Bolt Hole Facet Count",numberOfSidesInt,[64,10])
 	LengthParameter boltLength		= new LengthParameter("Bolt Length",10,[180,10])
 	LengthParameter offset		= new LengthParameter("printerOffset",0.0,[2,0])
 	if(args==null)
