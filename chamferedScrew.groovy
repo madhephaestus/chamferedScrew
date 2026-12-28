@@ -51,7 +51,7 @@ CSG getNut(){
 	
 	CSG head =new Cylinder(outerDiameter/2,headDiameter/2,headHeight,numberOfSidesInt).toCSG() // a one line Cylinder
 				.toZMin()
-	CSG shaft =new Cylinder(outerDiameter/2,outerDiameter/2,boltLength.getMM(),numberOfSidesInt).toCSG() // a one line Cylinder
+	CSG shaft =new Cylinder(outerDiameter/2,outerDiameter/2,boltLength.getMM()-headHeight,numberOfSidesInt).toCSG() // a one line Cylinder
 				.toZMax()
 	return head.union(shaft)
 		.setParameter(size)
