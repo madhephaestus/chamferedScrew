@@ -27,7 +27,6 @@ import eu.mihosoft.vrl.v3d.parametrics.*;
 CSG getNut(){
 	String type= "chamferedScrew"
 	int numberOfSidesInt = Integer.parseInt(ConfigurationDatabase.get("CaDoodle", "DefaultNumberOfSides", "64").toString());	
-	LengthParameter facets		= new LengthParameter("Bolt Hole Facet Count",numberOfSidesInt,[64,10])
 	LengthParameter boltLength		= new LengthParameter("Bolt Length",10,[180,10])
 	LengthParameter offset		= new LengthParameter("printerOffset",0.0,[2,0])
 	if(args==null)
@@ -50,15 +49,13 @@ CSG getNut(){
 		boltLength.setMM(servoConfig.get("boltLength"))
 
 	
-	CSG head =new Cylinder(outerDiameter/2,headDiameter/2,headHeight,(int)facets.getMM()).toCSG() // a one line Cylinder
+	CSG head =new Cylinder(outerDiameter/2,headDiameter/2,headHeight,numberOfSidesInt).toCSG() // a one line Cylinder
 				.toZMin()
-	CSG shaft =new Cylinder(outerDiameter/2,outerDiameter/2,boltLength.getMM(),(int)facets.getMM()).toCSG() // a one line Cylinder
+	CSG shaft =new Cylinder(outerDiameter/2,outerDiameter/2,boltLength.getMM(),numberOfSidesInt).toCSG() // a one line Cylinder
 				.toZMax()
-	
 	return head.union(shaft)
 		.setParameter(size)
 		.setParameter(boltLength)
-		.setParameter(facets)
 		.setParameter(offset)
 		.setRegenerate({getNut()})
 }
